@@ -1,1 +1,24 @@
-__pycache__
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# VS Code settings
+.vscode/
+
+# IDE files
+.idea/
+
+# Executable files
+*.exe
+
+# Log files
+*.log
