@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Inventory Management System</h1>
+    <hr>
+
+    <h2>Dashboard Overview</h2>
+
+    <table border="1" cellpadding="15" width="100%">
+        <tr>
+            <th>Total Products</th>
+            <th>Total Stock</th>
+            <th>Low Stock</th>
+        </tr>
+
+        <tr>
+            <td align="center">{{ total }}</td>
+            <td align="center">{{ stock }}</td>
+            <td align="center">{{ low }}</td>
+        </tr>
+    </table>
+
+    <br>
+
+    {% for msg in get_flashed_messages() %}
+        <p><b>{{ msg }}</b></p>
+    {% endfor %}
+
+    <table width="100%" cellpadding="10">
+        <tr valign="top">
+
+            <td width="30%">
+
+                <h2>Add Product</h2>
+
+                <form action="/add" method="POST">
+
+                    <p>Product ID</p>
+                    <input type="number" name="id" placeholder="Enter product ID" min="1" required>
+
+                    <p>Product Name</p>
+                    <input type="text" name="name" placeholder="Enter product name" required>
+
+                    <p>Category</p>
+                    <input type="text" name="category" placeholder="Enter category" required>
+
+                    <p>Price (₹)</p>
+                    <input type="number" name="price" placeholder="Enter price" min="0" step="0.01" required>
+
+                    <p>Quantity</p>
+                    <input type="number" name="quantity" placeholder="Enter quantity" min="0" required>
+
+                    <br><br>
+
+                    <button type="submit">Add Product</button>
+
+                </form>
+
+            </td>
+
+            <td width="70%">
+
+                <h2>Product Records</h2>
+
+                <form action="/" method="GET">
+                    <input type="text" name="search" placeholder="Search product">
+                    <button type="submit">Search</button>
+                    <a href="/">Show All</a>
+                </form>
+
+                <br>
+
+                <table border="1" cellpadding="8" width="100%">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for p in products %}
+
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.category }}</td>
+                        <td>₹{{ p.price }}</td>
+                        <td>{{ p.quantity }}</td>
+
+                        <td>
+                            {% if p.quantity <= 5 %}
+                                Low Stock
+                            {% else %}
+                                Available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="/edit/{{ p.id }}">Edit</a>
+
+                            <form action="/delete/{{ p.id }}" method="POST" style="display:inline;">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7">No Products Found</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </td>
+
+        </tr>
+    </table>
+
+    <hr>
+
+</body>
+</html>
